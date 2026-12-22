@@ -12,14 +12,16 @@ string errorMessage = "";
 
 if (isValid)
 {
-// ========== CALCULATIONS ==========
-   decimal netSales = grossSales - returnedProducts;
+  // ========== CALCULATIONS ==========
+  decimal netSales = grossSales - returnedProducts;
+  decimal achievement = netSales / monthlyTarget * 100;
 
-// ========== REPORT ==========
+  // ========== REPORT ==========
   Console.WriteLine(employeeName);
-    Console.WriteLine(netSales);
+  Console.WriteLine(netSales);
+  Console.WriteLine(achievement);
 }
 else
 {
- Console.WriteLine(errorMessage);
+  Console.WriteLine(errorMessage);
 }
