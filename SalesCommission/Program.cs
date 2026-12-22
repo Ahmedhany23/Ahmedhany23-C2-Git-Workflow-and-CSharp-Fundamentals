@@ -13,28 +13,28 @@ string errorMessage = "";
 
 if (basicSalary < 0)
 {
-    isValid = false;
-    errorMessage = "Error: Basic salary cannot be negative.";
+  isValid = false;
+  errorMessage = "Error: Basic salary cannot be negative.";
 }
 else if (grossSales < 0)
 {
-    isValid = false;
-    errorMessage = "Error: Gross sales cannot be negative.";
+  isValid = false;
+  errorMessage = "Error: Gross sales cannot be negative.";
 }
 else if (returnedProducts < 0)
 {
-    isValid = false;
-    errorMessage = "Error: Returned products value cannot be negative.";
+  isValid = false;
+  errorMessage = "Error: Returned products value cannot be negative.";
 }
 else if (returnedProducts > grossSales)
 {
-    isValid = false;
-    errorMessage = "Error: Returned products value cannot exceed gross sales.";
+  isValid = false;
+  errorMessage = "Error: Returned products value cannot exceed gross sales.";
 }
 else if (monthlyTarget <= 0)
 {
-    isValid = false;
-    errorMessage = "Error: Monthly target must be greater than zero.";
+  isValid = false;
+  errorMessage = "Error: Monthly target must be greater than zero.";
 }
 
 if (isValid)
@@ -60,6 +60,14 @@ if (isValid)
   }
 
   decimal originalCommission = netSales * commissionRate;
+
+  decimal returnRate = returnedProducts / grossSales * 100;
+  decimal commissionDeduction = 0;
+  if (returnRate > 10)
+  {
+    commissionDeduction = originalCommission * 0.5m;
+  }
+  decimal finalCommission = originalCommission - commissionDeduction;
 
   // ========== REPORT ==========
   Console.WriteLine(employeeName);
